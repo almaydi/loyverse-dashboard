@@ -1,0 +1,20 @@
+{
+  "name": "mountain-burger-ad",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render MountainBurgerAd out/mountain-burger-ad.mp4",
+    "still": "remotion still MountainBurgerAd out/mountain-burger-ad.png"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.232",
+    "@remotion/cli": "^4.0.232"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "typescript": "^5.5.4"
+  }
+}
