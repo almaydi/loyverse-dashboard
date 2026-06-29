@@ -1,34 +1,53 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
+import logo from './assets/mountain-burger-logo.png'
+import beefBurger from './assets/beef-burger.jpg'
+import camelBeefBurger from './assets/camel-beef-burger.jpg'
+import crispyChickenBurger from './assets/crispy-chicken-burger.jpg'
+import cheetosBeefBurger from './assets/cheetos-chicken-burger.jpg'
 
-interface BurgerImage {
+interface MenuItem {
   src: string
-  bg: string
-  panel: string
+  name: string
+  protein: string
+  price: number
+  description: string
 }
 
-const IMAGES: BurgerImage[] = [
+const MENU: MenuItem[] = [
   {
-    src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=900&fit=crop',
-    bg: '#E63946',
-    panel: '#F15B63',
+    src: beefBurger,
+    name: 'Beef Burger',
+    protein: 'BEEF',
+    price: 25,
+    description: 'Classic beef burger & fries + drink.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&h=900&fit=crop',
-    bg: '#F4A261',
-    panel: '#F7B27A',
+    src: camelBeefBurger,
+    name: 'Camel Beef Burger',
+    protein: 'CAMEL',
+    price: 30,
+    description: 'Camel beef, cheese, veggies & fries + drink.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1571091718764-3f1c2e5c5f27?w=600&h=900&fit=crop',
-    bg: '#2A9D8F',
-    panel: '#47B5A5',
+    src: crispyChickenBurger,
+    name: 'Crispy Chicken Burger',
+    protein: 'CHICKEN',
+    price: 25,
+    description: 'Crispy chicken fillet burger + drink.',
   },
   {
-    src: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&h=900&fit=crop',
-    bg: '#E9C46A',
-    panel: '#F2D17D',
+    src: cheetosBeefBurger,
+    name: 'Cheetos Beef Burger',
+    protein: 'CHEETOS',
+    price: 25,
+    description: 'Beef burger with crunchy Cheetos + drink.',
   },
 ]
+
+const YELLOW = '#FFD60A'
+const INK = '#111111'
+const WHATSAPP_NUMBER = '971567227221'
 
 type Role = 'center' | 'left' | 'right' | 'back'
 
@@ -44,10 +63,12 @@ function getRole(index: number, activeIndex: number): Role {
 function getItemStyle(role: Role, isMobile: boolean): React.CSSProperties {
   const base: React.CSSProperties = {
     position: 'absolute',
-    aspectRatio: '0.6 / 1',
+    aspectRatio: '0.68 / 1',
+    borderRadius: 24,
+    overflow: 'hidden',
     transition:
       `transform 650ms ${TRANSITION}, filter 650ms ${TRANSITION}, ` +
-      `opacity 650ms ${TRANSITION}, left 650ms ${TRANSITION}`,
+      `opacity 650ms ${TRANSITION}, left 650ms ${TRANSITION}, box-shadow 650ms ${TRANSITION}`,
     willChange: 'transform, filter, opacity',
   }
 
@@ -57,10 +78,11 @@ function getItemStyle(role: Role, isMobile: boolean): React.CSSProperties {
         ...base,
         left: '50%',
         bottom: isMobile ? '22%' : 0,
-        height: isMobile ? '60%' : '92%',
-        transform: `translateX(-50%) scale(${isMobile ? 1.25 : 1.68})`,
+        height: isMobile ? '58%' : '88%',
+        transform: `translateX(-50%) scale(${isMobile ? 1.15 : 1.4})`,
         filter: 'blur(0px)',
         opacity: 1,
+        boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
         zIndex: 20,
       }
     case 'left':
@@ -70,8 +92,9 @@ function getItemStyle(role: Role, isMobile: boolean): React.CSSProperties {
         bottom: isMobile ? '32%' : '12%',
         height: isMobile ? '16%' : '28%',
         transform: 'translateX(-50%) scale(1)',
-        filter: 'blur(2px)',
+        filter: 'blur(1px)',
         opacity: 0.85,
+        boxShadow: '0 12px 30px rgba(0, 0, 0, 0.3)',
         zIndex: 10,
       }
     case 'right':
@@ -81,8 +104,9 @@ function getItemStyle(role: Role, isMobile: boolean): React.CSSProperties {
         bottom: isMobile ? '32%' : '12%',
         height: isMobile ? '16%' : '28%',
         transform: 'translateX(-50%) scale(1)',
-        filter: 'blur(2px)',
+        filter: 'blur(1px)',
         opacity: 0.85,
+        boxShadow: '0 12px 30px rgba(0, 0, 0, 0.3)',
         zIndex: 10,
       }
     case 'back':
@@ -92,8 +116,9 @@ function getItemStyle(role: Role, isMobile: boolean): React.CSSProperties {
         bottom: isMobile ? '32%' : '12%',
         height: isMobile ? '13%' : '22%',
         transform: 'translateX(-50%) scale(1)',
-        filter: 'blur(4px)',
+        filter: 'blur(3px)',
         opacity: 1,
+        boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',
         zIndex: 5,
       }
   }
@@ -111,9 +136,9 @@ export default function HeroCarousel() {
   const lockTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    IMAGES.forEach((image) => {
+    MENU.forEach((item) => {
       const img = new Image()
-      img.src = image.src
+      img.src = item.src
     })
   }, [])
 
@@ -138,21 +163,31 @@ export default function HeroCarousel() {
     lockTimeout.current = setTimeout(() => setIsAnimating(false), 650)
   }
 
+  const activeItem = MENU[activeIndex]
+  const orderText = encodeURIComponent(
+    `Hi Mountain Burger! I'd like to order the ${activeItem.name} (${activeItem.price} AED).`,
+  )
+
   return (
     <div
       className="relative w-full overflow-hidden"
-      style={{
-        backgroundColor: IMAGES[activeIndex].bg,
-        transition: `background-color 650ms ${TRANSITION}`,
-        fontFamily: 'Inter, sans-serif',
-      }}
+      style={{ backgroundColor: YELLOW, fontFamily: "'Poppins', sans-serif" }}
     >
       <div className="relative w-full" style={{ height: '100vh', overflow: 'hidden' }}>
+        <div
+          className="absolute pointer-events-none"
+          style={{ top: -90, left: -90, width: 240, height: 240, borderRadius: '50%', background: '#000', opacity: 0.05 }}
+        />
+        <div
+          className="absolute pointer-events-none"
+          style={{ bottom: -110, right: -110, width: 280, height: 280, borderRadius: '50%', background: '#000', opacity: 0.05 }}
+        />
+
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             zIndex: 50,
-            opacity: 0.4,
+            opacity: 0.3,
             backgroundImage: `url("${GRAIN_SVG}")`,
             backgroundSize: '200px 200px',
             backgroundRepeat: 'repeat',
@@ -164,41 +199,47 @@ export default function HeroCarousel() {
           style={{
             zIndex: 2,
             top: '18%',
-            fontFamily: "'Anton', sans-serif",
-            fontSize: 'clamp(90px, 28vw, 380px)',
+            fontFamily: "'Poppins', sans-serif",
+            fontSize: 'clamp(80px, 24vw, 340px)',
             fontWeight: 900,
-            color: '#ffffff',
-            opacity: 1,
+            color: INK,
+            opacity: 0.08,
             lineHeight: 1,
             textTransform: 'uppercase',
             letterSpacing: '-0.02em',
             whiteSpace: 'nowrap',
           }}
         >
-          100% BEEF
+          {activeItem.protein}
         </div>
 
         <div
-          className="absolute top-6 left-4 sm:left-8 text-xs font-semibold uppercase"
-          style={{ zIndex: 60, color: '#ffffff', opacity: 0.9, letterSpacing: '0.18em' }}
+          className="absolute top-6 left-4 sm:left-8 flex flex-col items-start"
+          style={{ zIndex: 60 }}
         >
-          MTNBURGER
+          <img src={logo} alt="Mountain Burger" draggable={false} className="h-12 sm:h-16 w-auto" />
+          <span
+            className="mt-1 text-[10px] sm:text-xs font-bold uppercase"
+            style={{ color: INK, opacity: 0.75, letterSpacing: '0.14em' }}
+          >
+            Burgers · Crispies · & More
+          </span>
         </div>
 
         <div className="absolute inset-0" style={{ zIndex: 3 }}>
-          {IMAGES.map((image, index) => {
+          {MENU.map((item, index) => {
             const role = getRole(index, activeIndex)
             return (
-              <div key={image.src} style={getItemStyle(role, isMobile)}>
+              <div key={item.src} style={getItemStyle(role, isMobile)}>
                 <img
-                  src={image.src}
-                  alt=""
+                  src={item.src}
+                  alt={item.name}
                   draggable={false}
                   style={{
                     width: '100%',
                     height: '100%',
-                    objectFit: 'contain',
-                    objectPosition: 'bottom center',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
                   }}
                 />
               </div>
@@ -210,18 +251,25 @@ export default function HeroCarousel() {
           className="absolute bottom-6 left-4 sm:bottom-20 sm:left-24"
           style={{ zIndex: 60, maxWidth: 320 }}
         >
-          <p
-            className="mb-2 sm:mb-3 text-base sm:text-[22px] font-bold uppercase tracking-widest"
-            style={{ color: '#ffffff', opacity: 0.95, letterSpacing: '0.02em' }}
-          >
-            MTNBURGER CLASSIC
-          </p>
+          <div className="flex flex-wrap items-center gap-2 mb-2 sm:mb-3">
+            <p
+              className="text-base sm:text-[22px] font-bold uppercase tracking-widest"
+              style={{ color: INK, opacity: 0.95, letterSpacing: '0.02em' }}
+            >
+              {activeItem.name}
+            </p>
+            <span
+              className="text-xs sm:text-sm font-extrabold rounded-full px-2.5 py-1"
+              style={{ backgroundColor: INK, color: YELLOW }}
+            >
+              {activeItem.price} AED
+            </span>
+          </div>
           <p
             className="hidden sm:block text-xs sm:text-sm mb-4 sm:mb-5"
-            style={{ color: '#ffffff', opacity: 0.85, lineHeight: 1.6 }}
+            style={{ color: INK, opacity: 0.75, lineHeight: 1.6 }}
           >
-            The juiciest patty, fresh off the grill. Perfectly melted cheese, crisp
-            veggies, and a toasted brioche bun. Crafted to crave. Order now.
+            {activeItem.description}
           </p>
           <div className="flex items-center gap-3">
             <NavButton onClick={() => navigate('prev')} icon="left" />
@@ -230,14 +278,16 @@ export default function HeroCarousel() {
         </div>
 
         <a
-          href="#"
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${orderText}`}
+          target="_blank"
+          rel="noopener noreferrer"
           className="absolute bottom-6 right-4 sm:bottom-20 sm:right-10 flex items-center group"
           style={{
             zIndex: 60,
-            fontFamily: "'Anton', sans-serif",
-            fontSize: 'clamp(20px, 4vw, 56px)',
-            fontWeight: 400,
-            color: '#ffffff',
+            fontFamily: "'Poppins', sans-serif",
+            fontSize: 'clamp(20px, 4vw, 48px)',
+            fontWeight: 800,
+            color: INK,
             letterSpacing: '-0.02em',
             lineHeight: 1,
             textTransform: 'uppercase',
@@ -269,9 +319,9 @@ function NavButton({
       onMouseLeave={() => setHovered(false)}
       className="w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center"
       style={{
-        backgroundColor: hovered ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
-        border: '2px solid #ffffff',
-        color: '#ffffff',
+        backgroundColor: hovered ? 'rgba(17, 17, 17, 0.1)' : 'transparent',
+        border: `2px solid ${INK}`,
+        color: INK,
         transform: hovered ? 'scale(1.08)' : 'scale(1)',
         transition: 'transform 150ms, background-color 150ms',
         cursor: 'pointer',
