@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المرجع العلمي للنظام الغذائي العلاجي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --surface: #ffffff;
+      --ink: #1f2a2e;
+      --ink-soft: #3d4a4f;
+      --muted: #6b7a80;
+      --border: #e4ddd0;
+      --accent: #0d6b5e;
+      --accent-soft: #e8f2f0;
+      --forbidden: #b02a2a;
+      --forbidden-soft: #fbebeb;
+      --forbidden-border: #f0c8c8;
+      --allowed: #2e7d3d;
+      --allowed-soft: #ecf5ee;
+      --allowed-border: #cfe3d4;
+      --gold: #a67c1e;
+      --shadow: 0 4px 24px rgba(30, 42, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.9;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, #0d6b5e 0%, #14856f 100%);
+      color: #fff;
+      padding: 70px 0 60px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,.08), transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(255,255,255,.06), transparent 40%);
+      pointer-events: none;
+    }
+    .site-header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,.25);
+    }
+    .site-header h1 {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 44px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .site-header .subtitle {
+      font-size: 17px;
+      opacity: .92;
+    }
+    .site-header .author {
+      margin-top: 24px;
+      font-size: 15px;
+      opacity: .85;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      display: inline-block;
+      padding-inline: 40px;
+    }
+    .site-header .author strong { font-weight: 600; }
+
+    /* Table of contents */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 28px;
+      margin: -30px auto 40px;
+      max-width: 720px;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 2;
+    }
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    .toc ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .toc a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Sections */
+    main { padding: 20px 0 60px; }
+
+    section { margin-bottom: 44px; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-head .num {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid; place-items: center;
+      font-weight: 800;
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .section-head h2 {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Intro card */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+    .intro-card .basmala {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+    .intro-card p {
+      color: var(--ink-soft);
+      font-size: 17px;
+    }
+
+    /* Category banner */
+    .banner {
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: var(--shadow);
+    }
+    .banner.forbidden {
+      background: linear-gradient(135deg, #fdf1f1, #fbe9e9);
+      border: 1px solid var(--forbidden-border);
+    }
+    .banner.allowed {
+      background: linear-gradient(135deg, #eef7f0, #e6f2ea);
+      border: 1px solid var(--allowed-border);
+    }
+    .banner .icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      background: #fff;
+    }
+    .banner.forbidden .icon { color: var(--forbidden); }
+    .banner.allowed .icon { color: var(--allowed); }
+    .banner h3 {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    .banner.forbidden h3 { color: var(--forbidden); }
+    .banner.allowed h3 { color: var(--allowed); }
+    .banner p { color: var(--ink-soft); font-size: 15px; }
+
+    /* Item cards */
+    .items { display: grid; gap: 20px; }
+
+    .item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0; bottom: 0;
+      width: 5px;
+    }
+    .item.forbidden::before { background: var(--forbidden); }
+    .item.allowed::before { background: var(--allowed); }
+
+    .item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .item-index {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .item.forbidden .item-index {
+      background: var(--forbidden-soft);
+      color: var(--forbidden);
+    }
+    .item.allowed .item-index {
+      background: var(--allowed-soft);
+      color: var(--allowed);
+    }
+    .item-title {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .verdict {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .verdict.no {
+      background: var(--forbidden-soft);
+      color: var(--forbidden);
+    }
+    .verdict.yes {
+      background: var(--allowed-soft);
+      color: var(--allowed);
+    }
+    .verdict::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .field { margin-top: 14px; }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .field-body {
+      color: var(--ink-soft);
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .alternative {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: #faf7ee;
+      border: 1px dashed #dcd2b3;
+      border-radius: 10px;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+    .alternative strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Conclusion */
+    .conclusion {
+      background: linear-gradient(135deg, #0d6b5e 0%, #14856f 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .conclusion::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 90% 10%, rgba(255,255,255,.1), transparent 40%);
+      pointer-events: none;
+    }
+    .conclusion h2 {
+      font-family: 'Amiri', serif;
+      font-size: 28px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .conclusion p {
+      font-size: 17px;
+      line-height: 2;
+      opacity: .95;
+      position: relative;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      .site-header { padding: 50px 0 45px; }
+      .site-header h1 { font-size: 30px; }
+      .site-header .subtitle { font-size: 15px; }
+      .toc { padding: 18px 20px; margin: -20px 16px 30px; }
+      .toc ul { flex-direction: column; gap: 6px; }
+      .section-head h2 { font-size: 22px; }
+      .section-head .num { width: 36px; height: 36px; font-size: 18px; }
+      .banner { padding: 18px 20px; flex-direction: column; text-align: center; }
+      .item { padding: 20px 22px; }
+      .item-title { font-size: 19px; }
+      .intro-card { padding: 22px; }
+      .conclusion { padding: 28px 22px; }
+      .conclusion h2 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="badge">مرجع علمي متخصص</span>
+      <h1>المرجع العلمي للنظام الغذائي العلاجي</h1>
+      <p class="subtitle">دليل شامل للتغذية العلاجية وتحرير الجسد من السموم</p>
+      <div class="author">
+        إعداد: <strong>الدكتور ضياء العوضي</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <nav class="toc" aria-label="فهرس المحتويات">
+      <div class="toc-title">فهرس المحتويات</div>
+      <ul>
+        <li><a href="#intro">المقدمة</a></li>
+        <li><a href="#forbidden">أولاً: الممنوعات</a></li>
+        <li><a href="#allowed">ثانياً: المسموحات</a></li>
+        <li><a href="#conclusion">الخاتمة</a></li>
+      </ul>
+    </nav>
+
+    <main>
+
+      <!-- Introduction -->
+      <section id="intro" aria-labelledby="intro-h">
+        <div class="section-head">
+          <div class="num">م</div>
+          <h2 id="intro-h">مقدمة</h2>
+        </div>
+
+        <div class="intro-card">
+          <div class="basmala">الحمد لله والصلاة والسلام على رسوله الكريم، وبعد:</div>
+          <p>
+            يهدف هذا المرجع إلى تقديم خلاصة وافية ومباشرة للنظام الغذائي الأمثل،
+            المستند إلى أسس علمية راسخة في فهم فسيولوجيا الجسم البشري وعملية الهضم.
+            سنقوم بتفصيل قاطع للمواد المسموحة والممنوعة، بهدف تحرير الجسد من السموم
+            وتمكينه من استعادة قدرته الذاتية على الشفاء، دون الحاجة إلى المسكنات أو
+            العقاقير الدوائية. الإلتزام الدقيق بهذا النظام هو المفتاح لصحة دائمة
+            وعافية شاملة.
+          </p>
+        </div>
+      </section>
+
+      <!-- Forbidden -->
+      <section id="forbidden" aria-labelledby="forbidden-h">
+        <div class="section-head">
+          <div class="num">١</div>
+          <h2 id="forbidden-h">أولاً: قائمة الممنوعات قطعياً (السموم)</h2>
+        </div>
+
+        <div class="banner forbidden">
+          <div class="icon" aria-hidden="true">⛔</div>
+          <div>
+            <h3>ممنوعات قطعية</h3>
+            <p>نبدأ بالأهم، وهو المواد التي يجب إخراجها بالكامل من النظام الغذائي لأنها تشكل عبئاً ساماً على الجسم وتعيق عمليات الهضم والإصلاح الذاتي.</p>
+          </div>
+        </div>
+
+        <div class="items">
+
+          <!-- 1 - Eggs -->
+          <article class="item forbidden">
+            <div class="item-header">
+              <div class="item-index">١</div>
+              <h3 class="item-title">البيض بجميع أنواعه وأشكاله</h3>
+            </div>
+            <span class="verdict no">ممنوع منعاً باتاً</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                يُنتج البيض فضلات هضمية بالغة السوء، حيث تبقى في المعدة والأمعاء
+                لأيام أثناء عملية الهضم. يتسبب البيض في إثارة الحساسية، والتهابات
+                الجيوب الأنفية، ومرض الزلال (تسرب البروتين في البول). كما أنه
+                يُرهق الجهاز المناعي ويؤدي إلى ارتفاع كبير في مستوى الهيستامين،
+                مما يسبب ظهور الخدود الحمراء (الشبيهة بمرض الذئبة الحمراء) وأعراض
+                التنميل.
+              </p>
+            </div>
+
+            <div class="alternative">
+              <strong>البديل:</strong>
+              لا يوجد بديل، إذ لا يحتاج الجسم لهذا النوع من البروتين اللزج صعب
+              الهضم. الاعتماد يكون على مصادر الطاقة النظيفة المذكورة لاحقاً.
+            </div>
+          </article>
+
+          <!-- 2 - Leaves & legumes -->
+          <article class="item forbidden">
+            <div class="item-header">
+              <div class="item-index">٢</div>
+              <h3 class="item-title">الخضروات الورقية، البقوليات، البذور والقشور</h3>
+            </div>
+            <span class="verdict no">ممنوع منعاً باتاً</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                تحتوي هذه الأصناف (كالخس، الجرجير، البسلة، الفول، العدس، الشوفان،
+                بذور القاطونة "السيليوم"، والقشور) على ألياف طويلة وسليلوز قاس لا
+                يملك الجهاز الهضمي البشري القدرة على تكسيره وهضمه. يؤدي ذلك إلى
+                تعفّن هذه المواد وتخمّرها في الأمعاء، مما ينتج عنه كميات كبيرة من
+                الغازات. هذه الغازات تنفخ القولون فيضغط بدوره على الحجاب الحاجز،
+                مسبباً حالات الفتق وارتجاع المريء. على وجه الخصوص، يُسبب الفول
+                تكسيراً لكريات الدم الحمراء، بينما تعمل البذور والقشور على سد
+                الأمعاء الدقيقة وخدش جدرانها.
+              </p>
+            </div>
+
+            <div class="alternative">
+              <strong>البديل:</strong>
+              لا بديل لهذه المواد التي تُعتبر غير صالحة لتغذية الإنسان أصلاً. يمكن
+              الاستعاضة عنها بكميات محسوبة من البطاطس كخيار أفضل.
+            </div>
+          </article>
+
+          <!-- 3 - Milk & white cheese -->
+          <article class="item forbidden">
+            <div class="item-header">
+              <div class="item-index">٣</div>
+              <h3 class="item-title">اللبن الحليب، الجبنة القريش، والجبنة البيضاء</h3>
+            </div>
+            <span class="verdict no">ممنوع وشديد الضرر</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                يكمن الضرر في بروتين الكازين (Casein) الموجود بكثرة في هذه
+                المنتجات، وهو بروتين معقد وشديد الصعوبة في الهضم. يتعفّن الكازين
+                في المعدة مسبباً الغازات والانتفاخات، ويمنع امتصاص الكالسيوم مما
+                يؤدي إلى هشاشة العظام، بالإضافة لتسببه في آلام المفاصل والظهر
+                وتحفيز الأمراض المناعية.
+              </p>
+            </div>
+
+            <div class="alternative">
+              <strong>البديل:</strong>
+              الأجبان المطبوخة والصفراء التي تذوب بالحرارة (سيأتي ذكرها).
+            </div>
+          </article>
+
+          <!-- 4 - Poultry & some seafood -->
+          <article class="item forbidden">
+            <div class="item-header">
+              <div class="item-index">٤</div>
+              <h3 class="item-title">اللحوم البيضاء (الدواجن) وبعض المأكولات البحرية</h3>
+            </div>
+            <span class="verdict no">ممنوع منعاً باتاً</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                لحوم الدجاج والطيور حالياً مشبّعة بالهرمونات، وأليافها تسبب تكيسات
+                وضعفاً عاماً ونوبات هلع. أما الجمبري والسبيط (الكاليماري) فهي
+                كائنات بحرية ذات نسيج يُشبه البلاستيك لا تحتوي على لحم حقيقي ذي
+                قيمة، وتسبب تحسساً شديداً في الجسم. كما تُمنع بطارخ (بيوض) الأسماك
+                بجميع أنواعها لأنها تسبب تدميراً للمناعة.
+              </p>
+            </div>
+
+            <div class="alternative">
+              <strong>البديل:</strong>
+              الأسماك العادية كالبوري والبلطي والماكريل، واللحوم الحمراء الناعمة.
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Allowed -->
+      <section id="allowed" aria-labelledby="allowed-h">
+        <div class="section-head">
+          <div class="num">٢</div>
+          <h2 id="allowed-h">ثانياً: قائمة المسموحات (وقود الجسم النظيف)</h2>
+        </div>
+
+        <div class="banner allowed">
+          <div class="icon" aria-hidden="true">✅</div>
+          <div>
+            <h3>مسموحات نظيفة</h3>
+            <p>هذه هي مصادر الطاقة النظيفة التي يتعرف عليها الجسم ويستخدمها بكفاءة لبناء الخلايا وإنتاج الطاقة دون إرهاق الجهاز الهضمي.</p>
+          </div>
+        </div>
+
+        <div class="items">
+
+          <!-- 1 - Clean carbs -->
+          <article class="item allowed">
+            <div class="item-header">
+              <div class="item-index">١</div>
+              <h3 class="item-title">النشويات النظيفة</h3>
+            </div>
+            <span class="verdict yes">مسموح بها وأساسية للغاية</span>
+
+            <div class="field">
+              <span class="field-label">الأصناف</span>
+              <p class="field-body">الأرز، البطاطس، التوست (كامل الحبة أو نخالة).</p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                تُعتبر هذه الحبوب والدرنات الكاملة المصدر الأساسي للطاقة النظيفة.
+                تتحول في الجسم إلى سكر الجلوكوز الذي يغذي الدماغ والكبد والخلايا
+                بشكل مباشر وفعّال دون أن يُخلّف فضلات هضمية مُرهقة.
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">طريقة التحضير</span>
+              <p class="field-body">
+                التوست يجب تناوله مُحمّصاً جيداً، وتُضاف إليه أي أغذية مسموحة.
+                الأرز يُطبخ بأي طريقة، والبطاطس تُحضّر كبيوريه بالزبدة أو مقلية في
+                زيت نظيف.
+              </p>
+            </div>
+          </article>
+
+          <!-- 2 - Cooked cheese -->
+          <article class="item allowed">
+            <div class="item-header">
+              <div class="item-index">٢</div>
+              <h3 class="item-title">الأجبان المطبوخة والصفراء</h3>
+            </div>
+            <span class="verdict yes">مسموح بها</span>
+
+            <div class="field">
+              <span class="field-label">الأصناف</span>
+              <p class="field-body">
+                الجبن المثلثات والكاسات، الشيدر، الجودة، الرومي (أي جبن يسيح بالحرارة).
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                هذه الأجبان خضعت للمعالجة الحرارية أثناء تصنيعها، مما أدى إلى
+                تغيير طبيعة بروتين الكازين وتفكيك تركيبه المعقّد ليتحول إلى مادة
+                سهلة الهضم وعديمة الضرر، على عكس الجبن الأبيض والقريش غير المطبوخين.
+              </p>
+            </div>
+
+            <div class="alternative">
+              <strong>الشرط الوحيد:</strong>
+              أن يكون الجبن قابلاً للذوبان (يسيح) عند تعريضه للحرارة في
+              الميكروويف، وهذا دليل على خضوعه للمعالجة الكافية.
+            </div>
+          </article>
+
+          <!-- 3 - Sweets & sugars -->
+          <article class="item allowed">
+            <div class="item-header">
+              <div class="item-index">٣</div>
+              <h3 class="item-title">الحلويات والسكريات والعصائر</h3>
+            </div>
+            <span class="verdict yes">مسموح بها ومطلوبة</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                السكر هو الغذاء الأساسي والأمثل للمخ. الكبد يعشق السكر ويتعامل معه
+                بكفاءة عالية ليصنع منه الطاقة الحيوية والهرمونات الضرورية للجسم.
+                الادعاء بأن السكر يُسبب الالتهاب أو أنه سم هو وهم طبي لا أساس له من الصحة.
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">الأصناف المسموحة</span>
+              <p class="field-body">
+                النوتيلا، المربى بأنواعها (بلح، تين، توت)، العسل الأبيض، الحلاوة
+                الطحينية (مع تجنب الملبن والنوغا)، والعصائر المعلبة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 4 - Fats & oils -->
+          <article class="item allowed">
+            <div class="item-header">
+              <div class="item-index">٤</div>
+              <h3 class="item-title">الدهون والزيوت</h3>
+            </div>
+            <span class="verdict yes">مسموح بها</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                الجسم لديه القدرة الكاملة على التعامل مع الدهون وهضمها بكفاءة،
+                واستخدامها لتصنيع الكوليسترول النافع، وهو حجر الأساس لبناء
+                هرمونات الذكورة والكورتيزون وفيتامين "د".
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">الأصناف المسموحة</span>
+              <p class="field-body">
+                القشطة، الزبدة، السمن البلدي، زيت الزيتون، وزيت الذرة. تُستخدم في
+                الطهي بثقة.
+              </p>
+            </div>
+          </article>
+
+          <!-- 5 - Red meat & white fish -->
+          <article class="item allowed">
+            <div class="item-header">
+              <div class="item-index">٥</div>
+              <h3 class="item-title">اللحوم الحمراء والأسماك البيضاء</h3>
+            </div>
+            <span class="verdict yes">مسموحة مع شرط</span>
+
+            <div class="field">
+              <span class="field-label">التبرير العلمي</span>
+              <p class="field-body">
+                البروتين الحيواني ضروري ولكن يتم تناوله كإضافة، وليس كعنصر أساسي
+                يومي، لأن عملية هضمه تتطلب مجهوداً إضافياً.
+              </p>
+            </div>
+
+            <div class="field">
+              <span class="field-label">الأصناف وطريقة الاختيار</span>
+              <p class="field-body">
+                تُختار اللحوم الحمراء الناعمة ذات الألياف القصيرة (مثل لحم العجل
+                الصغير "السن والموزة" واللحم الجملي). أما الأسماك فيُسمح بالأسماك
+                ذات اللحم الأبيض مثل البوري والبلطي، مع ضرورة إزالة أي بطارخ
+                (بيوض) بالكامل لأنها ممنوعة.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" aria-labelledby="conclusion-h">
+        <div class="conclusion">
+          <h2 id="conclusion-h">خاتمة وتعليمات نهائية</h2>
+          <p>
+            أخي الملتزم، أختي الملتزمة: بتطبيقكم الدقيق لهذه التعليمات، ومنع
+            السموم المذكورة من الولوج إلى أجسادكم، ستمنحون الجسد فرصته الحقيقية
+            لتشغيل آليات الإصلاح الذاتي والشفاء الكامل، ولن تعودوا بحاجة إلى أي
+            طبيب أو دواء. الالتزام هو بوابة العافية الكاملة. ونسأل الله لكم دوام
+            الصحة والعافية.
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    المرجع العلمي للنظام الغذائي العلاجي · إعداد الدكتور ضياء العوضي
+  </footer>
+
+</body>
+</html>
